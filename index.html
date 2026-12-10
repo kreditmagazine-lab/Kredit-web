@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kredit Magazine</title>
-<meta name="claude:search" content="Two-page website prototype for a print magazine: a full-screen video home page with sticky navigation text in difference blend mode, and a black Info page in Slovak and English with an about text, where to buy the magazine, contacts, supporters and two issue covers. Minimal editorial magazine site, desktop and mobile.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Two-page website prototype for a print magazine: a full-screen video home page with sticky navigation text in difference blend mode, and a black Info page in Slovak and English with an about text, where to buy the magazine, contacts, supporters and a scrollable strip of issue covers. Minimal editorial magazine site, desktop and mobile.">
 <style>
   /* ABC Favorit Edu — ak máš súbory, vlož ich do fonts/ a načíta sa automaticky */
   @font-face {
@@ -56,6 +60,7 @@
     pointer-events: none; user-select: none;
     color: #fff;
     mix-blend-mode: difference;
+    font-size: calc(var(--fs) - 1px);   /* čísla o 1 px menšie (15 / 13 px) */
   }
 
   /* čo je vidieť na ktorej stránke */
@@ -92,26 +97,37 @@
   .buy { width: min(26em, var(--avail, 26em)); }
   .buy[lang="en"] { max-width: 24.875em; }
   .email { display: inline-block; margin-top: 26px; }
-  .thanks { margin-top: 38px; }
-  .logos { display: flex; align-items: flex-start; gap: 25px; margin-top: 19px; }
-  .logos img:first-child { width: 180.844px; height: 36.168px; }
-  .logos img:last-child  { width: 173.148px; height: 34.574px; margin-top: 4px; }
-  .credits { margin-top: 44px; }
+  .thanks { margin-top: 56px; }
+  .logos { display: flex; align-items: flex-start; gap: 22.6px; margin-top: 20px; }
+  .logos img:first-child { width: 162.648px; height: 32.529px; }
+  .logos img:last-child  { width: 155.727px; height: 31.096px; margin-top: 4px; }
+  .credits { margin-top: 29px; }
   .privacy { position: absolute; right: var(--m); bottom: var(--mt); }
 
-  .cover { position: absolute; left: 50%; transform: translateX(-50%); width: auto; }
-  .cover-a { top: 34px; height: calc(50% - 84px); aspect-ratio: 355 / 456; }
-  .cover-b { top: calc(50% + 46px); height: calc(50% - 96px); aspect-ratio: 328 / 445; }
+  /* stredový pás s obálkami — posúva sa samostatne; rozmery prvých dvoch podľa Figmy, ďalšie majú šírku a medzeru ako Issue 02 */
+  #info { --H: max(100vh, 760px); }
+  .covers {
+    position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 34px 0 50px;
+    overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .covers::-webkit-scrollbar { display: none; }
+  .cover { flex: none; display: block; }
+  .cover-a { height: calc(var(--H) / 2 - 84px); width: auto; aspect-ratio: 355 / 456; }
+  .cover-b, .cover-n { width: calc((var(--H) / 2 - 96px) * 328 / 445); height: auto; margin-top: 96px; }
 
   /* ---------- MOBILE ---------- */
   /* ---------- STACK (mobil + úzke okná, kde by text narazil do obálok) ---------- */
   body.stack #info { height: auto; min-height: 0; padding: 70px var(--m) var(--mt); }
   body.stack .about, body.stack .info-bottom, body.stack .privacy, body.stack .cover { position: static; transform: none; }
+  body.stack .covers { position: static; transform: none; display: block; padding: 0; overflow: visible; }
   body.stack .about { width: auto; max-width: 490px; }
   body.stack .about [lang="en"], body.stack .buy[lang="en"] { max-width: none; }
   body.stack .cover { margin: 0 auto; height: auto; }
   body.stack .cover-a { width: 355px; max-width: 70%; margin-top: 60px; }
-  body.stack .cover-b { width: 328px; max-width: 65%; margin-top: 70px; }
+  body.stack .cover-b, body.stack .cover-n { width: 328px; max-width: 65%; margin-top: 70px; }
   body.stack .info-bottom { margin-top: 70px; }
   body.stack .buy { width: auto; max-width: 404px; }
   body.stack .privacy { display: inline-block; margin-top: 16px; }
@@ -127,19 +143,29 @@
 
     #info { height: auto; min-height: 0; padding: 66px var(--m) 16px; }
     .about, .info-bottom, .privacy, .cover { position: static; transform: none; }
+    .covers { position: static; transform: none; display: block; padding: 0; overflow: visible; }
     .about { width: auto; }
     .about p + p { margin-top: 17px; }
     .cover { margin: 0 auto; }
-    .cover-a { width: 217px; height: auto; margin-top: 51px; }
-    .cover-b { width: 200px; height: auto; margin-top: 62px; }
-    .info-bottom { margin-top: 58px; }
+    /* obálky na mobile: vodorovný pás na celú šírku, posúva sa prstom do strán */
+    body.stack .covers {
+      display: flex; flex-direction: row; align-items: center; gap: 8px;
+      margin: 210px calc(-1 * var(--m)) 0; padding: 0 var(--m);
+      overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--m);
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    body.stack .covers .cover { flex: none; margin: 0; max-width: none; height: auto; scroll-snap-align: start; }
+    body.stack .cover-a { width: 217px; }
+    body.stack .cover-b, body.stack .cover-n { width: 200px; }
+    body.stack .info-bottom { margin-top: 32px; }
     .buy { width: auto; max-width: 351px; }
     .email { margin-top: 43px; }
-    .thanks { margin-top: 56px; }
-    .logos { gap: 18px; margin-top: 20px; }
+    .thanks { margin-top: 59px; }
+    .logos { gap: 17px; margin-top: 17px; }
     .logos img:first-child { width: 153.765px; height: 30.752px; }
-    .logos img:last-child  { width: 147.222px; height: 29.397px; margin-top: 4px; }
-    .credits { margin-top: 59px; }
+    .logos img:last-child  { width: 147.222px; height: 29.397px; margin-top: 5px; }
+    .credits { margin-top: 26px; }
     .privacy { display: inline-block; margin-top: 14px; }
     br.d { display: none; }
     #home .poster { object-position: 31% center; }
@@ -179,14 +205,18 @@
       </div>
     </section>
 
-    <img class="cover cover-a" src="assets/issue03.jpg" alt="Kredit Magazine — Issue 03">
-    <img class="cover cover-b" src="assets/issue02.jpg" alt="Kredit Magazine — Issue 02">
+    <!-- OBÁLKY: najnovšia hore; ďalšie číslo pridaj ako <img class="cover cover-n" …> -->
+    <div class="covers">
+      <img class="cover cover-a" src="assets/issue03.jpg" alt="Kredit Magazine — Issue 03">
+      <img class="cover cover-b" src="assets/issue02.jpg" alt="Kredit Magazine — Issue 02">
+      <img class="cover cover-n" src="assets/issue01.jpg" alt="Kredit Magazine — Issue 01" loading="lazy">
+    </div>
 
     <section class="info-bottom">
       <p class="buy u" lang="sk">Chceš svoj výtlačok? Napíš nám na email nižšie <br>a pošleme ti ho za odporúčaný príspevok. Magazín <br class="d">kúpiš aj v kníhkupectvách <a href="https://brot.sk/" target="_blank" rel="noopener">Brot Books Deli</a> <br class="d">v Bratislave a <a href="https://pagefive.com/" target="_blank" rel="noopener">Page Five</a> v Prahe.</p>
       <p class="buy u" lang="en">Want your copy? Drop us an email below and we'll send it for a suggested contribution. You can also buy the magazine at <a href="https://brot.sk/" target="_blank" rel="noopener">Brot Books Deli</a> in Bratislava and <a href="https://pagefive.com/" target="_blank" rel="noopener">Page Five</a> in Prague.</p>
 
-      <a class="email u" href="mailto:info@kreditmagazine.com">info@kreditmagazine.com</a>
+      <a class="email u" href="mailto:kreditmagazine@gmail.com">kreditmagazine@gmail.com</a>
 
       <p class="thanks" lang="sk">Ďakujeme za podporu</p>
       <p class="thanks" lang="en">Supported by</p>
@@ -233,6 +263,7 @@
     document.documentElement.lang = lang;
     document.querySelector('[data-nav="info"]').setAttribute('href', lang === 'sk' ? '#info-sk' : '#info');
     window.scrollTo(0, 0);
+    { const c = document.querySelector('.covers'); if (c) c.scrollTop = 0; }
     try { body.dataset.page === 'home' ? video.play().catch(() => {}) : video.pause(); } catch (e) {}
   }
 
@@ -259,6 +290,15 @@
     if (avail < 410) body.classList.add('stack');
   }
   window.addEventListener('resize', layout);
+
+  // na desktope koliesko myši kdekoľvek na Info posúva stredový pás s obálkami
+  const covers = document.querySelector('.covers');
+  document.getElementById('info').addEventListener('wheel', e => {
+    if (body.classList.contains('stack') || covers.contains(e.target)) return;
+    if (covers.scrollHeight <= covers.clientHeight) return;
+    e.preventDefault();
+    covers.scrollTop += e.deltaY;
+  }, { passive: false });
   window.addEventListener('hashchange', () => requestAnimationFrame(layout));
   coverA.addEventListener('load', layout); coverB.addEventListener('load', layout);
   route();
