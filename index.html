@@ -286,12 +286,11 @@
     const root = document.documentElement;
     if (window.innerWidth < 768) {
       body.classList.add('stack');
-      // mobil: rovnaká medzera text → čísla → obálky (podľa toho, kde sú čísla na tejto obrazovke)
+      // mobil: obálky začínajú 16 px pod číslami (ako vo Figme), podľa toho, kde sú čísla na tejto obrazovke
       if (body.dataset.page === 'info') {
         const about = document.querySelector('.about').getBoundingClientRect();
         const nums = document.querySelector('.nums').getBoundingClientRect();
-        const gap = nums.top - about.bottom;
-        const top = gap > 24 ? (nums.bottom + gap) - (about.bottom) : 40;
+        const top = Math.max(40, nums.bottom + 16 - about.bottom);
         root.style.setProperty('--cover-top', Math.round(top) + 'px');
       }
       return;
