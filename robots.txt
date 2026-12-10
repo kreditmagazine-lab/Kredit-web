@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kreditmagazine.com/sitemap.xml

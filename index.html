@@ -4,6 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kredit Magazine</title>
+<meta name="description" content="Kredit Magazine is a print magazine that gives credit to everyone who creates, documents, photographs or does sports. Get your copy in Bratislava, Prague or by email.">
+<link rel="canonical" href="https://kreditmagazine.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+
+<!-- náhľad pri zdieľaní (Facebook, Instagram, WhatsApp, Messenger, LinkedIn, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kredit Magazine">
+<meta property="og:title" content="Kredit Magazine">
+<meta property="og:description" content="A print magazine that gives credit to everyone who creates, documents, photographs or does sports.">
+<meta property="og:url" content="https://kreditmagazine.com/">
+<meta property="og:image" content="https://kreditmagazine.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kredit Magazine — Issue 02 cover">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kredit Magazine">
+<meta name="twitter:description" content="A print magazine that gives credit to everyone who creates, documents, photographs or does sports.">
+<meta name="twitter:image" content="https://kreditmagazine.com/og-image.jpg">
+
+<!-- štruktúrované údaje pre Google: názov webu, magazín, Instagram -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kreditmagazine.com/#website",
+      "url": "https://kreditmagazine.com/",
+      "name": "Kredit Magazine",
+      "alternateName": ["Kredit", "kreditmagazine"],
+      "inLanguage": ["en", "sk"],
+      "publisher": { "@id": "https://kreditmagazine.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kreditmagazine.com/#organization",
+      "name": "Kredit Magazine",
+      "alternateName": "Kredit Collective",
+      "url": "https://kreditmagazine.com/",
+      "logo": "https://kreditmagazine.com/apple-touch-icon.png",
+      "email": "kreditmagazine@gmail.com",
+      "sameAs": ["https://www.instagram.com/kreditmagazine/"]
+    },
+    {
+      "@type": "Periodical",
+      "@id": "https://kreditmagazine.com/#magazine",
+      "name": "Kredit Magazine",
+      "url": "https://kreditmagazine.com/",
+      "image": "https://kreditmagazine.com/og-image.jpg",
+      "description": "A print magazine that gives credit to everyone who creates, documents, photographs or does sports.",
+      "publisher": { "@id": "https://kreditmagazine.com/#organization" },
+      "inLanguage": ["sk", "en"]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="fonts/ABCFavoritEdu-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -62,6 +122,8 @@
     mix-blend-mode: difference;
     font-size: calc(var(--fs) - 1px);   /* čísla o 1 px menšie (15 / 13 px) */
   }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
   /* čo je vidieť na ktorej stránke */
   body[data-page="home"] .only-info,
@@ -194,6 +256,8 @@
 </style>
 </head>
 <body data-page="home" data-lang="en">
+
+  <h1 class="sr-only">Kredit Magazine</h1>
 
   <!-- sticky UI -->
   <a class="ui ui-title" href="#" data-nav="home">Kredit Magazine</a>
