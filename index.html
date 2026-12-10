@@ -115,8 +115,12 @@
   }
   .covers::-webkit-scrollbar { display: none; }
   .cover { flex: none; display: block; }
-  .cover-a { height: calc(var(--H) / 2 - 84px); width: auto; aspect-ratio: 355 / 456; }
-  .cover-b, .cover-n { width: calc((var(--H) / 2 - 96px) * 328 / 445); height: auto; margin-top: 96px; }
+  #info { --cs: 1; }   /* mierka obálok; do 1440 px o 10 % väčšie */
+  /* Issue 03: obrázok bez čierneho okraja; veľkosť a poloha ostávajú ako vo Figme (rámik 355 × 456 s okrajom) */
+  #info { --ha: calc((var(--H) / 2 - 84px) * var(--cs)); }
+  .cover-a { height: calc(var(--ha) * 870 / 900); width: auto; aspect-ratio: 640 / 870; margin-top: calc(var(--ha) * 16 / 900); }
+  .cover-b, .cover-n { width: calc((var(--H) / 2 - 96px) * 328 / 445 * var(--cs)); height: auto; margin-top: 96px; }
+  .cover-b { margin-top: calc(96px + var(--ha) * 14 / 900); }
 
   /* ---------- MOBILE ---------- */
   /* ---------- STACK (mobil + úzke okná, kde by text narazil do obálok) ---------- */
@@ -126,7 +130,7 @@
   body.stack .about { width: auto; max-width: 490px; }
   body.stack .about [lang="en"], body.stack .buy[lang="en"] { max-width: none; }
   body.stack .cover { margin: 0 auto; height: auto; }
-  body.stack .cover-a { width: 355px; max-width: 70%; margin-top: 60px; }
+  body.stack .cover-a { width: 328px; max-width: 65%; margin-top: 60px; }
   body.stack .cover-b, body.stack .cover-n { width: 328px; max-width: 65%; margin-top: 70px; }
   body.stack .info-bottom { margin-top: 70px; }
   body.stack .buy { width: auto; max-width: 404px; }
@@ -136,6 +140,7 @@
   /* menšie písmo už od 1440 px (notebooky) */
   @media (max-width: 1440px) {
     :root { --fs: 14px; }
+    #info { --cs: 1.1; }
   }
 
   @media (max-width: 767px) {
@@ -149,15 +154,15 @@
     .cover { margin: 0 auto; }
     /* obálky na mobile: vodorovný pás na celú šírku, posúva sa prstom do strán */
     body.stack .covers {
-      display: flex; flex-direction: row; align-items: center; gap: 8px;
+      display: flex; flex-direction: row; align-items: center; gap: 9.6px;   /* 8 px + 20 % */
       margin: 210px calc(-1 * var(--m)) 0; padding: 0 var(--m);
       overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory; scroll-padding-inline: var(--m);
       scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     body.stack .covers .cover { flex: none; margin: 0; max-width: none; height: auto; scroll-snap-align: start; }
-    body.stack .cover-a { width: 217px; }
-    body.stack .cover-b, body.stack .cover-n { width: 200px; }
+    /* všetky obálky rovnako vysoké, šírka podľa pomeru strán */
+    body.stack .covers .cover { height: 278px; width: auto; }
     body.stack .info-bottom { margin-top: 32px; }
     .buy { width: auto; max-width: 351px; }
     .email { margin-top: 43px; }
