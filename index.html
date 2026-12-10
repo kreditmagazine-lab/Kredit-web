@@ -88,7 +88,7 @@
   body[data-page="home"] { overflow: hidden; }
 
   /* INFO — desktop: jedna obrazovka */
-  #info { position: relative; height: 100vh; min-height: 760px; }
+  #info { position: relative; height: 100vh; min-height: 680px; }
   /* šírky podľa Figmy v em, aby sa text lámal rovnako pri 16 aj 14 px (SK má navyše zalomenia z Figmy) */
   .about { position: absolute; top: 70px; left: var(--m); width: min(31.5em, var(--avail, 31.5em)); }
   .about [lang="en"] { max-width: 29.125em; }
@@ -104,8 +104,10 @@
   .credits { margin-top: 29px; }
   .privacy { position: absolute; right: var(--m); bottom: var(--mt); }
 
-  /* stredový pás s obálkami — posúva sa samostatne; rozmery prvých dvoch podľa Figmy, ďalšie majú šírku a medzeru ako Issue 02 */
-  #info { --H: max(100vh, 760px); }
+  /* stredový pás s obálkami — posúva sa samostatne.
+     Prvé dve obálky sa vždy zmestia na obrazovku (hore 34 px, dole 50 px);
+     medzera medzi obálkami: 96 px pri 1080 px výške (ako vo Figme), na nižších obrazovkách sa zmenšuje až na 32 px. */
+  #info { --H: max(100vh, 680px); --G: clamp(32px, calc((var(--H) - 760px) * 0.2 + 32px), 96px); }
   .covers {
     position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
     display: flex; flex-direction: column; align-items: center;
@@ -115,12 +117,9 @@
   }
   .covers::-webkit-scrollbar { display: none; }
   .cover { flex: none; display: block; }
-  #info { --cs: 1; }   /* mierka obálok; do 1440 px o 10 % väčšie */
-  /* Issue 03: obrázok bez čierneho okraja; veľkosť a poloha ostávajú ako vo Figme (rámik 355 × 456 s okrajom) */
-  #info { --ha: calc((var(--H) / 2 - 84px) * var(--cs)); }
-  .cover-a { height: calc(var(--ha) * 870 / 900); width: auto; aspect-ratio: 640 / 870; margin-top: calc(var(--ha) * 16 / 900); }
-  .cover-b, .cover-n { width: calc((var(--H) / 2 - 96px) * 328 / 445 * var(--cs)); height: auto; margin-top: 96px; }
-  .cover-b { margin-top: calc(96px + var(--ha) * 14 / 900); }
+  #info { --fit: calc(var(--H) - 84px - var(--G)); }          /* výška pre Issue 03 + Issue 02 */
+  .cover-a { height: calc(var(--fit) * 456 / 901); width: auto; aspect-ratio: 1022 / 1387; }
+  .cover-b, .cover-n { width: calc(var(--fit) * 445 / 901 * 328 / 445); height: auto; margin-top: var(--G); }
 
   /* ---------- MOBILE ---------- */
   /* ---------- STACK (mobil + úzke okná, kde by text narazil do obálok) ---------- */
@@ -140,7 +139,7 @@
   /* menšie písmo už od 1440 px (notebooky) */
   @media (max-width: 1440px) {
     :root { --fs: 14px; }
-    #info { --cs: 1.1; }
+    #info { --G: 32px; }   /* do 1440 px menšia medzera = väčšie obálky */
   }
 
   @media (max-width: 767px) {
