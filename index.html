@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Two-page website prototype for a print magazine: a full-screen video home page with sticky navigation text in difference blend mode, and a black Info page in Slovak and English with an about text, where to buy the magazine, contacts, supporters and a scrollable strip of issue covers. Minimal editorial magazine site, desktop and mobile.">
+<meta name="claude:search" content="Two-page website prototype for a print magazine: a full-screen video home page with sticky navigation text in difference blend mode, and a black Info page in Slovak and English with an about text, where to buy the magazine, contacts, supporters and a scrollable strip of issue covers, plus a bilingual privacy policy page. Minimal editorial magazine site, desktop and mobile.">
 <style>
   /* ABC Favorit Edu — ak máš súbory, vlož ich do fonts/ a načíta sa automaticky */
   @font-face {
@@ -39,7 +39,7 @@
   a { color: inherit; text-decoration: none; }
   a.u, .u a { text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; text-decoration-skip-ink: none; }
   img { display: block; }
-  body[data-page="info"] a:hover { color: rgba(255,255,255,.9); }
+  body[data-page="info"] a:hover, body[data-page="privacy"] a:hover { color: rgba(255,255,255,.9); }
 
   /* ---------- sticky UI (difference) ---------- */
   .ui {
@@ -65,7 +65,8 @@
 
   /* čo je vidieť na ktorej stránke */
   body[data-page="home"] .only-info,
-  body[data-page="info"] .only-home { display: none; }
+  body[data-page="info"] .only-home,
+  body[data-page="privacy"] .only-home { display: none; }
 
   /* jazyk */
   body[data-lang="sk"] [lang="en"],
@@ -74,7 +75,8 @@
   /* ---------- pages ---------- */
   .page { display: none; }
   body[data-page="home"] #home,
-  body[data-page="info"] #info { display: block; animation: fade .35s ease; }
+  body[data-page="info"] #info,
+  body[data-page="privacy"] #privacy { display: block; animation: fade .35s ease; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .page { animation: none !important; } }
 
@@ -121,6 +123,14 @@
   #info { --fit: calc(var(--H) - 84px - var(--G)); }          /* výška pre Issue 03 + Issue 02 */
   .cover-a { height: calc(var(--fit) * 456 / 901); width: auto; aspect-ratio: 1022 / 1387; }
   .cover-b, .cover-n { width: calc(var(--fit) * 445 / 901 * 328 / 445); height: auto; margin-top: var(--G); }
+
+
+  /* PRIVACY POLICY — stĺpec 462 px v strede, nadpis verzálkami, medzi časťami prázdny riadok */
+  #privacy { padding: var(--mt) var(--m) 60px; }
+  .policy { width: 28.875em; max-width: 100%; margin: 0 auto; }
+  .policy h1, .policy h2 { font: inherit; }
+  .policy h1 { text-transform: uppercase; }
+  .policy h1 + p, .policy h2, .policy .gap { margin-top: 1.2em; }
 
   /* ---------- MOBILE ---------- */
   /* ---------- STACK (mobil + úzke okná, kde by text narazil do obálok) ---------- */
@@ -175,7 +185,10 @@
     br.d { display: none; }
     #home .poster { object-position: 31% center; }
     /* mobil, Info: na mieste ostávajú iba čísla; názov a prepínač jazyka sa posúvajú so stránkou */
-    body[data-page="info"] .ui-title, body[data-page="info"] .ui-tr { position: absolute; }
+    body[data-page="info"] .ui-title, body[data-page="info"] .ui-tr,
+    body[data-page="privacy"] .ui-title, body[data-page="privacy"] .ui-tr { position: absolute; }
+    #privacy { padding: 66px var(--m) 16px; }
+    .policy { width: auto; }
   }
 </style>
 </head>
@@ -236,7 +249,67 @@
     </section>
 
     <!-- PRIVACY POLICY: zatiaľ bez cieľa — doplň odkaz, keď bude stránka/dokument -->
-    <a class="privacy u" href="" data-todo>Privacy Policy</a>
+    <a class="privacy u" href="#privacy" data-nav="privacy">Privacy Policy</a>
+  </main>
+
+  <!-- PRIVACY POLICY (#privacy = EN, #privacy-sk = SK) -->
+  <main id="privacy" class="page">
+      <article class="policy" lang="sk">
+        <h1>Ochrana osobných údajov</h1>
+        <p>Na kreditmagazine.com zbierame čo najmenej údajov. Web nepoužíva cookies, analytické nástroje ani reklamné služby a nemá žiadne formuláre.</p>
+
+        <h2>Kto údaje spracúva</h2>
+        <p>Kredit Collective (Nina Pauliny, Klára Pavlejová, <br class="d">Adrián Dvorský)</p>
+        <p class="gap">Kontakt: <a class="u" href="mailto:kreditmagazine@gmail.com">kreditmagazine@gmail.com</a><br>Po založení občianskeho združenia tu doplníme jeho názov, adresu a IČO.</p>
+
+        <h2>Keď nám napíšete alebo si objednáte výtlačok</h2>
+        <p>Ak nám pošlete e-mail, spracúvame vašu e-mailovú adresu, meno a obsah správy výlučne na to, aby sme vám mohli odpovedať a vybaviť vašu požiadavku alebo objednávku výtlačku vrátane doručovacej adresy. Vaše údaje nepoužívame na marketing ani ich nikomu neposkytujeme na reklamné účely. E-maily uchovávame iba tak dlho, ako je potrebné na komunikáciu s vami.</p>
+
+        <h2>Technické údaje</h2>
+        <p>Web beží na službe GitHub Pages (GitHub, Inc.). Pri návšteve sa, ako pri každom webe, automaticky spracúva vaša IP adresa a technické údaje o prehliadači, aby sa vám stránka mohla zobraziť a aby bola chránená pred zneužitím. Tieto údaje spracúva GitHub podľa svojich zásad ochrany súkromia a môžu byť prenesené aj mimo Európskej únie.</p>
+
+        <h2>Komu údaje poskytujeme</h2>
+        <p>Údaje nepredávame ani nezdieľame na marketing. Prístup k nim majú iba poskytovatelia služieb, ktoré používame: Google (e-mail Gmail) a GitHub (hosting webu). Obaja môžu údaje spracúvať aj v USA. Nerobíme automatizované rozhodovanie ani profilovanie.</p>
+
+        <h2>Odkazy na iné weby</h2>
+        <p class="u">Na našom webe nájdete odkazy na Instagram, <a href="https://brot.sk/" target="_blank" rel="noopener">Brot Books Deli</a> a <a href="https://pagefive.com/" target="_blank" rel="noopener">Page Five</a>. Po kliknutí na odkaz sa riadite zásadami ochrany súkromia daného webu.</p>
+
+        <h2>Vaše práva</h2>
+        <p class="u">Máte právo na prístup k svojim údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať. Stačí nám napísať na <a href="mailto:kreditmagazine@gmail.com">kreditmagazine@gmail.com</a>, odpovieme do jedného mesiaca. Sťažnosť môžete podať aj na Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava.</p>
+
+        <h2>Zmeny</h2>
+        <p>Ak sa tieto zásady zmenia, aktuálnu verziu zverejníme na tejto stránke.</p>
+
+        <p class="gap">Posledná aktualizácia: 10. 12. 2026</p>
+      </article>
+      <article class="policy" lang="en">
+        <h1>Privacy Policy</h1>
+        <p>We collect as little data as possible on kreditmagazine.com. The website uses no cookies, analytics or advertising services, and has no forms.</p>
+
+        <h2>Who processes your data</h2>
+        <p>Kredit Collective (Nina Pauliny, Klára Pavlejová, <br class="d">Adrián Dvorský)</p>
+        <p class="gap">Contact: <a class="u" href="mailto:kreditmagazine@gmail.com">kreditmagazine@gmail.com</a><br>Once our civic association is registered, we will add its name, address and registration number here.</p>
+
+        <h2>When you write to us or order a copy</h2>
+        <p>If you send us an email, we process your email address, name and the content of your message solely to reply to you and to handle your request or order, including your delivery address. We do not use your data for marketing or share it with anyone for advertising purposes. We keep emails only as long as needed to communicate with you.</p>
+
+        <h2>Technical data</h2>
+        <p>The website is hosted on GitHub Pages (GitHub, Inc.). As with any website, your IP address and technical information about your browser are processed automatically when you visit, so the page can be displayed and protected against misuse. This data is processed by GitHub under its own privacy policy and may be transferred outside the European Union.</p>
+
+        <h2>Who we share data with</h2>
+        <p>We do not sell your data or share it for marketing. Only the service providers we use have access to it: Google (Gmail) and GitHub (website hosting). Both may process data in the United States. We do not carry out automated decision-making or profiling.</p>
+
+        <h2>Links to other websites</h2>
+        <p class="u">Our website links to Instagram, <a href="https://brot.sk/" target="_blank" rel="noopener">Brot Books Deli</a> and <a href="https://pagefive.com/" target="_blank" rel="noopener">Page Five</a>. Once you follow a link, the privacy policy of that website applies.</p>
+
+        <h2>Your rights</h2>
+        <p class="u">You have the right to access, correct and delete your data, to restrict its processing, to data portability, and to object. Just write to us at <a href="mailto:kreditmagazine@gmail.com">kreditmagazine@gmail.com</a> and we will reply within one month. You can also file a complaint with the Office for Personal Data Protection of the Slovak Republic, Hraničná 12, 820 07 Bratislava.</p>
+
+        <h2>Changes</h2>
+        <p>If this policy changes, we will publish the current version on this page.</p>
+
+        <p class="gap">Last updated: 10 December 2026</p>
+      </article>
   </main>
 
 <script>
@@ -263,12 +336,20 @@
     if (h === '#info' || h === '#info-sk') {
       lang = h === '#info-sk' ? 'sk' : 'en';
       body.dataset.page = 'info';
+    } else if (h === '#privacy' || h === '#privacy-sk') {
+      lang = h === '#privacy-sk' ? 'sk' : 'en';
+      body.dataset.page = 'privacy';
     } else {
       body.dataset.page = 'home';
     }
     body.dataset.lang = lang;
     document.documentElement.lang = lang;
     document.querySelector('[data-nav="info"]').setAttribute('href', lang === 'sk' ? '#info-sk' : '#info');
+    document.querySelector('[data-nav="privacy"]').setAttribute('href', lang === 'sk' ? '#privacy-sk' : '#privacy');
+    // prepínač jazyka vedie na tú istú stránku v druhom jazyku
+    const base = body.dataset.page === 'privacy' ? '#privacy' : '#info';
+    document.querySelector('[data-nav="lang"][lang="sk"]').setAttribute('href', base);
+    document.querySelector('[data-nav="lang"][lang="en"]').setAttribute('href', base + '-sk');
     window.scrollTo(0, 0);
     { const c = document.querySelector('.covers'); if (c) c.scrollTop = 0; }
     try { body.dataset.page === 'home' ? video.play().catch(() => {}) : video.pause(); } catch (e) {}
@@ -278,7 +359,6 @@
     e.preventDefault();
     if (location.hash) location.hash = ''; else route();
   });
-  document.querySelectorAll('[data-todo]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
   window.addEventListener('hashchange', route);
 
   // text vľavo nesmie naraziť do obálok: spočítaj voľné miesto, inak prepni na stack
