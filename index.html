@@ -64,10 +64,10 @@
 }
 </script>
 <link rel="preload" href="fonts/ABCFavoritEdu-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="claude:search" content="Two-page website prototype for a print magazine: a full-screen video home page with sticky navigation text in difference blend mode, and a black Info page in Slovak and English with an about text, where to buy the magazine, contacts, supporters and a scrollable strip of issue covers, plus a bilingual privacy policy page. Minimal editorial magazine site, desktop and mobile.">
 <style>
   /* ABC Favorit Edu — ak máš súbory, vlož ich do fonts/ a načíta sa automaticky */
@@ -184,8 +184,9 @@
   .covers::-webkit-scrollbar { display: none; }
   .cover { flex: none; display: block; }
   #info { --fit: calc(var(--H) - 84px - var(--G)); }          /* výška pre Issue 03 + Issue 02 */
-  .cover-a { height: calc(var(--fit) * 456 / 901); width: auto; aspect-ratio: 1022 / 1387; }
+  .cover-a { height: calc(var(--fit) * 445 / 901); width: auto; aspect-ratio: 1022 / 1387; }   /* rovnako veľká ako Issue 02 */
   .cover-b, .cover-n { width: calc(var(--fit) * 445 / 901 * 328 / 445); height: auto; margin-top: var(--G); }
+  .cover-b { margin-top: calc(var(--G) + var(--fit) * 11 / 901); }   /* Issue 02 ostáva 50 px nad spodným okrajom */
 
 
   /* PRIVACY POLICY — stĺpec 462 px v strede, nadpis verzálkami, medzi časťami prázdny riadok */
